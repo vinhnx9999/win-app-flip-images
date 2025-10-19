@@ -16,9 +16,13 @@ namespace VinhFlipImages
 
         private readonly int MAX_ROWS = 20;
         private readonly int MAX_PIC_ROW = 5;
+
         private readonly int PIC_WIDTH = 100;
         private readonly int PIC_HEIGHT = 70;
         private readonly int PIC_BODER = 5;
+
+        private readonly int NUMBER_OF_SCORE_CORRECT = 10;
+        private readonly int NUMBER_OF_SCORE_WRONG = 5;
 
         public FormFlipImages()
         {
@@ -49,7 +53,6 @@ namespace VinhFlipImages
         {
             CreateBoardGame(15);
         }
-
 
         private void CreateBoardGame(int numberOfImages)
         {
@@ -196,7 +199,7 @@ namespace VinhFlipImages
                     break;
             }
 
-            MessageBox.Show($"{str} Your score: {yourScore}");
+            MessageBox.Show($"{str} Your score: {yourScore} with {totalClicks} clicks");
         }
 
         private void ImageMatching()
@@ -215,7 +218,7 @@ namespace VinhFlipImages
                             _buttons[j].Enabled = true;
                             _buttons[i].Visible = false;
                             _buttons[j].Visible = false;
-                            yourScore += 10;
+                            yourScore += NUMBER_OF_SCORE_CORRECT;
                             picMatched++;
                         }
                         else
@@ -226,7 +229,7 @@ namespace VinhFlipImages
                             _buttons[j].Enabled = true;
 
                             if (yourScore > 0)
-                                yourScore = yourScore - 5;
+                                yourScore -= NUMBER_OF_SCORE_WRONG;
 
                             _buttons[i].Image = Image.FromFile("Default.jpg");
                             _buttons[j].Image = Image.FromFile("Default.jpg");
